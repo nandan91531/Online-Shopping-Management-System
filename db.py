@@ -19,7 +19,7 @@ def get_connection(database=None):
         "host": cfg.get("host", "localhost"),
         "port": int(cfg.get("port", 3306)),
         "user": cfg.get("user", "root"),
-        "password": cfg.get("password", "")
+        "password": cfg.get("password", "password")
     }
     if db_name:
         connect_kwargs["database"] = db_name
@@ -27,13 +27,18 @@ def get_connection(database=None):
     return mysql.connector.connect(**connect_kwargs)
 
 def test_connection():
-    """Tests if MySQL server is reachable with the stored credentials."""
+    """Tests if MySQL server and database are reachable with stored credentials."""
     try:
-        con = get_connection(database=False)
+        con = get_connection()
         con.close()
-        return True, "Connection successful!"
+        return True, "Connected to MySQL database 'online_shop' successfully!"
     except Error as e:
-        return False, f"Connection failed (Error {e.errno}): {e.msg}"
+        try:
+            con_srv = get_connection(database=False)
+            con_srv.close()
+            return False, f"MySQL Server is connected, but database '{load_config().get('database', 'online_shop')}' not found. Please run initialization."
+        except Exception:
+            return False, f"Connection failed (Error {e.errno}): {e.msg}"
     except Exception as ex:
         return False, str(ex)
 

@@ -117,7 +117,7 @@ class DBConfigDialog(tk.Toplevel):
             ("Host:", "host", cfg.get("host", "localhost")),
             ("Port:", "port", str(cfg.get("port", 3306))),
             ("User:", "user", cfg.get("user", "root")),
-            ("Password:", "password", cfg.get("password", "")),
+            ("Password:", "password", cfg.get("password", "password")),
             ("Database:", "database", cfg.get("database", "online_shop"))
         ]
 
